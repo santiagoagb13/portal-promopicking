@@ -174,9 +174,13 @@
 		color: var(--ink);
 		font-weight: 500;
 	}
-	.drop.over,
-	.drop:hover {
+	.drop.over {
 		border-color: var(--ink);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.drop:hover {
+			border-color: var(--ink);
+		}
 	}
 	.drop:focus-within {
 		outline: 2px solid var(--primary);

@@ -171,6 +171,7 @@
 		color: var(--ink);
 		background: var(--bg);
 		min-height: 100vh;
+		min-height: 100dvh;
 		overflow-x: hidden;
 		-webkit-font-smoothing: antialiased;
 	}
@@ -254,7 +255,7 @@
 		border: 0;
 	}
 
-	/* Tooltip: texto de `data-tip`, al pasar el ratón o con foco de teclado. */
+	/* Tooltip: texto de `data-tip`, al pasar el ratón o con foco de teclado. Sin consulta de ratón a propósito: en táctil se lee al tocar. */
 	[data-tip] {
 		position: relative;
 	}
@@ -302,8 +303,11 @@
 		font: inherit;
 		transition: border-color var(--t);
 	}
-	.input:hover {
-		border-color: var(--muted);
+	/* En táctil el navegador deja :hover en lo último que se tocó: todo resaltado de ratón va dentro de esta consulta. */
+	@media (hover: hover) and (pointer: fine) {
+		.input:hover {
+			border-color: var(--muted);
+		}
 	}
 	.input[aria-invalid='true'] {
 		border-color: var(--red);

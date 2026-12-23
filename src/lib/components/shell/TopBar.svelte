@@ -140,8 +140,10 @@
 		border-radius: 2px;
 		transition: background var(--t);
 	}
-	.icon:hover {
-		background: var(--line-soft);
+	@media (hover: hover) and (pointer: fine) {
+		.icon:hover {
+			background: var(--line-soft);
+		}
 	}
 	.pip {
 		position: absolute;
@@ -205,9 +207,11 @@
 		font: inherit;
 		text-align: left;
 	}
-	a.item:hover,
-	button.item:hover {
-		background: var(--line-soft);
+	@media (hover: hover) and (pointer: fine) {
+		a.item:hover,
+		button.item:hover {
+			background: var(--line-soft);
+		}
 	}
 	.item.theme {
 		justify-content: space-between;

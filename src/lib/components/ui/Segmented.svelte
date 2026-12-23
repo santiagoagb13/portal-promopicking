@@ -59,8 +59,10 @@
 	a + a {
 		border-left: 1px solid var(--line);
 	}
-	a:hover {
-		color: var(--ink);
+	@media (hover: hover) and (pointer: fine) {
+		a:hover {
+			color: var(--ink);
+		}
 	}
 	a[aria-current='true'] {
 		background: var(--seg-on);

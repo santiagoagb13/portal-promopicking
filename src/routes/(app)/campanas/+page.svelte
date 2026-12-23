@@ -360,8 +360,10 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
-	.day a:hover {
-		background: var(--line-soft);
+	@media (hover: hover) and (pointer: fine) {
+		.day a:hover {
+			background: var(--line-soft);
+		}
 	}
 	.day a b {
 		font-weight: 600;

@@ -93,8 +93,10 @@
 		gap: 12px;
 		min-height: 48px;
 	}
-	a:hover {
-		background: var(--line-soft);
+	@media (hover: hover) and (pointer: fine) {
+		a:hover {
+			background: var(--line-soft);
+		}
 	}
 	.dot {
 		width: 7px;
