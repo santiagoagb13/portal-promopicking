@@ -659,9 +659,11 @@
 		border-bottom: 1px solid var(--line-soft);
 		transition: background var(--t);
 	}
-	.row:hover,
-	.vrow:hover {
-		background: var(--line-soft);
+	@media (hover: hover) and (pointer: fine) {
+		.row:hover,
+		.vrow:hover {
+			background: var(--line-soft);
+		}
 	}
 	.row > div {
 		min-width: 0;

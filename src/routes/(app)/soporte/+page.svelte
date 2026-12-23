@@ -333,8 +333,10 @@
 		color: inherit;
 		text-decoration: none;
 	}
-	.list a:hover {
-		background: var(--line-soft);
+	@media (hover: hover) and (pointer: fine) {
+		.list a:hover {
+			background: var(--line-soft);
+		}
 	}
 	.top {
 		display: flex;

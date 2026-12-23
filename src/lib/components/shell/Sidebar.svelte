@@ -97,8 +97,10 @@
 			color var(--t),
 			background var(--t);
 	}
-	nav a:hover {
-		color: var(--ink);
+	@media (hover: hover) and (pointer: fine) {
+		nav a:hover {
+			color: var(--ink);
+		}
 	}
 	nav a.active {
 		color: var(--ink);

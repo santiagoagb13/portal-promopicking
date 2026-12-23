@@ -128,8 +128,10 @@
 		align-items: center;
 		gap: 4px;
 	}
-	th a:hover {
-		color: var(--ink);
+	@media (hover: hover) and (pointer: fine) {
+		th a:hover {
+			color: var(--ink);
+		}
 	}
 	th[aria-sort='ascending'] a,
 	th[aria-sort='descending'] a {
@@ -162,8 +164,10 @@
 	tbody tr {
 		transition: background var(--t);
 	}
-	tbody tr:hover {
-		background: var(--line-soft);
+	@media (hover: hover) and (pointer: fine) {
+		tbody tr:hover {
+			background: var(--line-soft);
+		}
 	}
 	.a-right {
 		text-align: right;

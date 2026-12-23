@@ -135,8 +135,10 @@
 		color: inherit;
 		border-radius: 2px;
 	}
-	.x:hover {
-		background: var(--line-soft);
+	@media (hover: hover) and (pointer: fine) {
+		.x:hover {
+			background: var(--line-soft);
+		}
 	}
 	.body {
 		flex: 1;

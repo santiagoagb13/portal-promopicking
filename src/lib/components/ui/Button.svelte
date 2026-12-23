@@ -91,8 +91,10 @@
 			border-color var(--t),
 			filter var(--t);
 	}
-	.b:hover {
-		background: var(--line-soft);
+	@media (hover: hover) and (pointer: fine) {
+		.b:hover {
+			background: var(--line-soft);
+		}
 	}
 	.s-32 {
 		height: 32px;
@@ -135,23 +137,25 @@
 		color: #fff;
 		border-color: var(--red);
 	}
-	.v-primary:hover,
-	.btn.v-green:hover,
-	.btn.v-amber:hover,
-	.btn.v-red:hover {
-		filter: brightness(1.1);
-	}
-	.v-primary:hover {
-		background: var(--primary);
-	}
-	.btn.v-green:hover {
-		background: var(--green);
-	}
-	.btn.v-amber:hover {
-		background: var(--amber);
-	}
-	.btn.v-red:hover {
-		background: var(--red);
+	@media (hover: hover) and (pointer: fine) {
+		.v-primary:hover,
+		.btn.v-green:hover,
+		.btn.v-amber:hover,
+		.btn.v-red:hover {
+			filter: brightness(1.1);
+		}
+		.v-primary:hover {
+			background: var(--primary);
+		}
+		.btn.v-green:hover {
+			background: var(--green);
+		}
+		.btn.v-amber:hover {
+			background: var(--amber);
+		}
+		.btn.v-red:hover {
+			background: var(--red);
+		}
 	}
 	/* Iconos de acción: el color está en el icono, el fondo solo se tiñe al pasar. */
 	.ib.v-green {
@@ -163,14 +167,16 @@
 	.ib.v-red {
 		color: var(--red);
 	}
-	.ib.v-green:hover {
-		background: color-mix(in srgb, var(--green) 12%, transparent);
-	}
-	.ib.v-amber:hover {
-		background: color-mix(in srgb, var(--amber) 12%, transparent);
-	}
-	.ib.v-red:hover {
-		background: color-mix(in srgb, var(--red) 12%, transparent);
+	@media (hover: hover) and (pointer: fine) {
+		.ib.v-green:hover {
+			background: color-mix(in srgb, var(--green) 12%, transparent);
+		}
+		.ib.v-amber:hover {
+			background: color-mix(in srgb, var(--amber) 12%, transparent);
+		}
+		.ib.v-red:hover {
+			background: color-mix(in srgb, var(--red) 12%, transparent);
+		}
 	}
 	.b:disabled,
 	.b[aria-disabled='true'] {
