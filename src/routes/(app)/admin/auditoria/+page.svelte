@@ -16,7 +16,7 @@
 
 	function pageHref(n: number) {
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
-		const p = new URLSearchParams(page.url.searchParams);
+		const p = new URLSearchParams(page.url.search);
 		p.set('pagina', String(n));
 		return `?${p}`;
 	}
@@ -36,7 +36,7 @@
 	];
 </script>
 
-<form method="GET" class="filters" data-sveltekit-replacestate data-sveltekit-noscroll>
+<form method="GET" class="filters" data-sveltekit-replacestate data-sveltekit-reset="false">
 	<label class="field">
 		<span>Usuario</span>
 		<select class="input" name="usuario" value={data.filters.userId ?? ''}>

@@ -5,7 +5,7 @@
 		"paths": {
 			"$lib": ["src/lib"],
 			"$lib/*": ["src/lib/*"],
-			"$env/dynamic/private": ["scripts/shims/env.ts"]
+			"$lib/server/env": ["scripts/shims/env.ts"]
 		}
 	}
 }

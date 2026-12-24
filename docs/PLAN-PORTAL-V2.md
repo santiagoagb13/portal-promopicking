@@ -83,7 +83,7 @@ Esto es lo que la versión 2 tiene que cubrir como mínimo. Se extrae del códig
 ### 3.1 Criterios
 
 - **SSR real**: cada página llega renderizada desde el servidor; el JavaScript del cliente solo mejora lo que ya funciona (formularios que funcionan sin JS).
-- **Poco JavaScript**: presupuesto de 60 KB comprimidos por ruta; los gráficos se dibujan en el servidor como SVG.
+- **Poco JavaScript**: presupuesto de 64 KB comprimidos por ruta (60 hasta el paso a SvelteKit 3, [ADR 0014](adr/0014-sveltekit-3.md)); los gráficos se dibujan en el servidor como SVG.
 - **Un solo lenguaje** (TypeScript) de extremo a extremo, con validación de esquemas compartida.
 - **Sin dependencia del proveedor**: lo mismo corre en Vercel y en un VPS cambiando un adaptador y variables de entorno.
 - **Seguridad por defecto**: sesiones en servidor, cookies `HttpOnly`, CSP estricta, sin secretos en el cliente.
@@ -536,7 +536,7 @@ Para cada pantalla: para quién, qué muestra, acciones (icono · color · confi
 | TTFB | < 200 ms (Vercel edge / VPS en Europa) |
 | LCP | < 1,5 s |
 | INP | < 100 ms |
-| JS por ruta | < 60 KB comprimido; rutas de informes y maestro < 30 KB |
+| JS por ruta | < 64 KB comprimido ([ADR 0014](adr/0014-sveltekit-3.md)); rutas de informes y maestro < 30 KB |
 | CSS | < 20 KB comprimido |
 | Fuentes | subconjunto latino, `woff2`, `font-display: swap`, máximo 4 ficheros |
 | Peticiones en la carga inicial | < 15 |

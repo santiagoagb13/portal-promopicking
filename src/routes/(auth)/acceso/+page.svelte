@@ -11,7 +11,7 @@
 	let busy = $state(false);
 
 	async function finish(res: { error?: unknown } | undefined | null) {
-		if (res && !res.error) await goto(data.back, { invalidateAll: true });
+		if (res && !res.error) await goto(data.back, { refreshAll: true });
 	}
 
 	onMount(() => {

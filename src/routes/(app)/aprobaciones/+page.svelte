@@ -5,10 +5,9 @@
 	El estado vive en la URL (?soporte=&version=&pagina=&comparar).
 -->
 <script lang="ts">
-	import { deserialize, enhance } from '$app/forms';
+	import { deserialize, enhance, type ActionResult } from '$app/forms';
 	import { goto, invalidate } from '$app/navigation';
 	import { page } from '$app/state';
-	import type { ActionResult } from '@sveltejs/kit';
 	import Check from '@lucide/svelte/icons/check';
 	import CheckCheck from '@lucide/svelte/icons/check-check';
 	import Undo2 from '@lucide/svelte/icons/undo-2';
@@ -52,7 +51,7 @@
 
 	function href(changes: Record<string, string | null>) {
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
-		const p = new URLSearchParams(page.url.searchParams);
+		const p = new URLSearchParams(page.url.search);
 		for (const [k, v] of Object.entries(changes)) {
 			if (v === null) p.delete(k);
 			else p.set(k, v);
@@ -111,14 +110,10 @@
 	$effect(() => {
 		if (typeof window === 'undefined' || !window.matchMedia('(min-width: 1024px)').matches) return;
 		if (!support && supports.length) {
-			goto(href({ soporte: supports[0]!.id, version: null }), {
-				replaceState: true,
-				noScroll: true,
-				keepFocus: true
-			});
+			goto(href({ soporte: supports[0]!.id, version: null }), { replace: true, reset: false });
 		} else if (support && !view && data.versions.length) {
 			const first = data.versions.find((v) => v.status !== 'approved') ?? data.versions[0]!;
-			goto(href({ version: first.id }), { replaceState: true, noScroll: true, keepFocus: true });
+			goto(href({ version: first.id }), { replace: true, reset: false });
 		}
 	});
 
@@ -202,7 +197,7 @@
 					class:sel={support?.id === s.id}
 					href={href({ soporte: s.id, version: null, pagina: null, comparar: null })}
 					aria-current={support?.id === s.id ? 'true' : undefined}
-					data-sveltekit-noscroll
+					data-sveltekit-reset="false"
 				>
 					<div>
 						<b>{s.name}</b>
@@ -278,7 +273,7 @@
 						class:sel={view?.id === v.id}
 						href={href({ version: v.id, pagina: null, comparar: null })}
 						aria-current={view?.id === v.id ? 'true' : undefined}
-						data-sveltekit-noscroll
+						data-sveltekit-reset="false"
 					>
 						<span class="code mono"
 							>{v.code}{#if v.revision > 1}<span class="rev">rev. {v.revision}</span>{/if}</span
@@ -430,7 +425,7 @@
 						class="cm-form"
 						use:enhance={() =>
 							async ({ result, update }) => {
-								await update();
+								await update({ navigate: false });
 								if (result.type === 'success') {
 									anchor = null;
 									anchorMode = false;

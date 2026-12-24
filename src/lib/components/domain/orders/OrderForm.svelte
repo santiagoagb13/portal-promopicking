@@ -61,7 +61,7 @@
 				qty = {};
 				nota = '';
 			}
-			await update({ reset: false });
+			await update({ reset: false, navigate: false });
 		}}
 >
 	<input type="hidden" name="r" value={restaurant.id} />

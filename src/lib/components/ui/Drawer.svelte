@@ -42,8 +42,7 @@
 			reopening = false;
 			return;
 		}
-		if (initiallyOpen && closeHref)
-			goto(closeHref, { replaceState: true, noScroll: true, keepFocus: true });
+		if (initiallyOpen && closeHref) goto(closeHref, { replace: true, reset: false });
 	}
 </script>
 

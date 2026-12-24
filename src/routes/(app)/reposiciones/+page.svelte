@@ -22,7 +22,7 @@
 	});
 	const qs = (p: Record<string, string | null>) => {
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
-		const u = new URLSearchParams(page.url.searchParams);
+		const u = new URLSearchParams(page.url.search);
 		for (const [k, v] of Object.entries(p)) {
 			if (v === null) u.delete(k);
 			else u.set(k, v);

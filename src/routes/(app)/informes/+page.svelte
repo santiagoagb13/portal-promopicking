@@ -31,7 +31,7 @@
 
 	function withParams(changes: Record<string, string | null>) {
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
-		const p = new URLSearchParams(page.url.searchParams);
+		const p = new URLSearchParams(page.url.search);
 		for (const [k, v] of Object.entries(changes)) {
 			if (v === null) p.delete(k);
 			else p.set(k, v);

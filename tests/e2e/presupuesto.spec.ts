@@ -3,23 +3,23 @@ import { expect, test, type Page } from '@playwright/test';
 import { stateOf, type USERS } from './users';
 
 /**
- * Presupuesto de rendimiento (9.2): JS comprimido por ruta < 60 KB (informes y maestro < 30 KB),
+ * Presupuesto de rendimiento (9.2): JS comprimido por ruta < 64 KB (informes y maestro < 30 KB; eran 60 hasta SvelteKit 3, ADR 0014),
  * CSS < 20 KB y menos de 15 peticiones en la carga inicial.
  */
 const ROUTES: [keyof typeof USERS, string, number][] = [
-	['jorge', '/campanas', 60],
-	['jorge', '/campanas/FH-26-09', 60],
-	['marta', '/aprobaciones', 60],
-	['jorge', '/kits', 60],
-	['jorge', '/kits/escaneo', 60],
-	['ana', '/kits/recepcion', 60],
-	['jorge', '/qr', 60],
-	['ana', '/reposiciones', 60],
-	['jorge', '/soporte', 60],
+	['jorge', '/campanas', 64],
+	['jorge', '/campanas/FH-26-09', 64],
+	['marta', '/aprobaciones', 64],
+	['jorge', '/kits', 64],
+	['jorge', '/kits/escaneo', 64],
+	['ana', '/kits/recepcion', 64],
+	['jorge', '/qr', 64],
+	['ana', '/reposiciones', 64],
+	['jorge', '/soporte', 64],
 	['jorge', '/informes', 30],
 	['jorge', '/maestro', 30],
-	['jorge', '/admin', 60],
-	['jorge', '/cuenta', 60]
+	['jorge', '/admin', 64],
+	['jorge', '/cuenta', 64]
 ];
 
 async function weigh(page: Page, kind: 'script' | 'css') {

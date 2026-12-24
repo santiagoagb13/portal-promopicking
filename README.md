@@ -10,7 +10,7 @@ Estado: **fase 7 · Pulido** sobre las fases 1–6 ([ADR 0011](docs/adr/0011-fas
 
 ## Pila
 
-SvelteKit 2 + Svelte 5 + TypeScript estricto · Tailwind CSS v4 (propuesta de diseño B «Lámina») · PostgreSQL 16 + Drizzle ORM · Better Auth (passkeys y enlace mágico, sin contraseñas) · Vitest + Playwright · PWA con service worker propio. Despliegue en Vercel (`adapter-vercel`, `fra1`) y, más adelante, en un VPS con `adapter-node`.
+SvelteKit 3 + Svelte 5 + TypeScript estricto · Tailwind CSS v4 (propuesta de diseño B «Lámina») · PostgreSQL 16 + Drizzle ORM · Better Auth (passkeys y enlace mágico, sin contraseñas) · Vitest + Playwright · PWA con service worker propio. Despliegue en Vercel (`adapter-vercel`, `fra1`) y, más adelante, en un VPS con `adapter-node`.
 
 ## Arrancar en local
 

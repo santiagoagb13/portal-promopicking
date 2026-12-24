@@ -24,7 +24,7 @@
 			if (res?.error) error = res.error.message ?? 'No se pudo crear la passkey';
 			else {
 				toaster.show('Passkey creada', { tone: 'green' });
-				await goto(data.back, { invalidateAll: true });
+				await goto(data.back, { refreshAll: true });
 			}
 		} catch (e) {
 			error = passkeyError(e);

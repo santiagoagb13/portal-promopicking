@@ -32,7 +32,7 @@
 				createSession: true
 			});
 			if (res?.error) error = res.error.message ?? 'No se pudo crear la passkey';
-			else await goto('/campanas', { invalidateAll: true, replaceState: true });
+			else await goto('/campanas', { refreshAll: true, replace: true });
 		} catch (e) {
 			error = passkeyError(e);
 		} finally {

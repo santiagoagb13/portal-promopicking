@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { env } from '$env/dynamic/private';
+import { env, type EnvName } from '$lib/server/env';
 
 /** Configuración leída del entorno en cada acceso (Vercel y el VPS inyectan variables en tiempo de ejecución). */
 export const config = {
@@ -48,6 +48,6 @@ export const config = {
 	}
 };
 
-export function serverEnv(name: string): string | undefined {
+export function serverEnv(name: EnvName): string | undefined {
 	return env[name];
 }

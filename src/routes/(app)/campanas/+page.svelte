@@ -63,7 +63,7 @@
 	function withParams(changes: Record<string, string | null>) {
 		// Copia local para construir un enlace: no es estado reactivo.
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
-		const p = new URLSearchParams(page.url.searchParams);
+		const p = new URLSearchParams(page.url.search);
 		p.delete('todas');
 		for (const [k, v] of Object.entries(changes)) {
 			if (v === null) p.delete(k);
@@ -123,7 +123,7 @@
 			<a class="clear" href={withParams({ q: null })} aria-label="Quitar búsqueda">×</a></Chip
 		>
 	{/if}
-	<form method="GET" class="phase" data-sveltekit-replacestate data-sveltekit-noscroll>
+	<form method="GET" class="phase" data-sveltekit-replacestate data-sveltekit-reset="false">
 		{#each [...page.url.searchParams].filter(([k]) => k !== 'fase' && k !== 'todas') as [k, v] (k)}
 			<input type="hidden" name={k} value={v} />
 		{/each}

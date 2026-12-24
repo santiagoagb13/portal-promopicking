@@ -67,7 +67,7 @@
 				{#each columns as col (col.key)}
 					<th class="a-{col.align ?? 'left'}" aria-sort={col.sort?.dir} scope="col">
 						{#if col.sort}
-							<a href={col.sort.href} data-sveltekit-noscroll data-sveltekit-replacestate>
+							<a href={col.sort.href} data-sveltekit-reset="false" data-sveltekit-replacestate>
 								{#if col.abbr}<abbr title={col.label}>{col.abbr}</abbr>{:else}{col.label}{/if}
 								<ArrowUpDown size={14} strokeWidth={1.5} aria-hidden="true" />
 							</a>
@@ -96,7 +96,7 @@
 		<a
 			class="more-btn"
 			href={moreHref ?? '?todas=1'}
-			data-sveltekit-noscroll
+			data-sveltekit-reset="false"
 			onclick={(e) => {
 				e.preventDefault();
 				showAll = true;
