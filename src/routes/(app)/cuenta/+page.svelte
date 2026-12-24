@@ -71,7 +71,7 @@
 			class="notify"
 			use:enhance={() =>
 				async ({ update }) =>
-					update({ reset: false })}
+					update({ reset: false, navigate: false })}
 		>
 			<label class="opt"
 				><input type="radio" name="correo" value="si" checked={data.notifyEmail} /> Campana y correo</label

@@ -22,7 +22,7 @@
 		<a
 			href={item.href}
 			aria-current={item.active ? 'true' : undefined}
-			data-sveltekit-noscroll
+			data-sveltekit-reset="false"
 			data-sveltekit-replacestate
 			aria-label={item.icon ? item.label : undefined}
 			data-tip={item.icon ? item.label : undefined}

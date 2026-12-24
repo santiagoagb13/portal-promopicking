@@ -13,6 +13,7 @@
 	import Button from '$components/ui/Button.svelte';
 	import Chip from '$components/ui/Chip.svelte';
 	import ConfirmDialog from '$components/ui/ConfirmDialog.svelte';
+	import { stay } from '$components/ui/forms';
 	import DataTable from '$components/ui/DataTable.svelte';
 	import Drawer from '$components/ui/Drawer.svelte';
 	import EmptyState from '$components/ui/EmptyState.svelte';
@@ -45,7 +46,7 @@
 
 	function withParams(changes: Record<string, string | null>) {
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
-		const p = new URLSearchParams(page.url.searchParams);
+		const p = new URLSearchParams(page.url.search);
 		// Tras un POST sin JS la URL lleva la acción (`/guardar`): no se arrastra a los enlaces.
 		for (const k of [...p.keys()]) if (k.startsWith('/')) p.delete(k);
 		for (const [k, v] of Object.entries(changes)) {
@@ -160,7 +161,7 @@
 		class="search"
 		role="search"
 		data-sveltekit-replacestate
-		data-sveltekit-noscroll
+		data-sveltekit-reset="false"
 	>
 		{#if data.brand}<input type="hidden" name="marca" value={data.brand} />{/if}
 		{#if data.inactive}<input type="hidden" name="bajas" value="1" />{/if}
@@ -179,7 +180,7 @@
 		class:on={data.inactive}
 		href={withParams({ bajas: data.inactive ? null : '1' })}
 		aria-current={data.inactive ? 'true' : undefined}
-		data-sveltekit-noscroll>Incluir bajas</a
+		data-sveltekit-reset="false">Incluir bajas</a
 	>
 	<div class="spacer"></div>
 	<Button
@@ -228,7 +229,7 @@
 	>
 		{#snippet cell(r: Row, col)}
 			{#if col.key === 'name'}
-				<a class="rname" href={withParams({ ficha: r.id })} data-sveltekit-noscroll>{r.name}</a
+				<a class="rname" href={withParams({ ficha: r.id })} data-sveltekit-reset="false">{r.name}</a
 				><span class="id">{r.id}</span>
 			{:else if col.key === 'brand'}
 				<BrandChip short={data.summary.find((b) => b.code === r.brandCode)?.short ?? r.brandCode} />
@@ -261,7 +262,7 @@
 				class="form"
 				use:enhance={() =>
 					async ({ result, update }) => {
-						await update({ reset: false });
+						await update({ reset: false, navigate: false });
 						if (result.type === 'success') fichaDrawer?.close();
 					}}
 			>
@@ -390,7 +391,7 @@
 		initiallyOpen={data.openNew || !!form?.create}
 		closeHref={withParams({ alta: null })}
 	>
-		<form method="POST" action={act('alta')} class="form" use:enhance>
+		<form method="POST" action={act('alta')} class="form" use:enhance={stay}>
 			<div class="row2">
 				<label class="field">
 					<span>Marca</span>
@@ -450,7 +451,7 @@
 			action={act('importar')}
 			enctype="multipart/form-data"
 			class="form"
-			use:enhance
+			use:enhance={stay}
 		>
 			<p class="hint">
 				Un .xlsx o .csv con las columnas de la descarga: Código, Marca, Nombre, Ciudad, Dirección,

@@ -1,9 +1,8 @@
 <!-- Soporte e incidencias (8.11): lista con filtros en la URL, detalle y alta en panel lateral. -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance, type SubmitFunction } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import type { SubmitFunction } from '@sveltejs/kit';
 	import LifeBuoy from '@lucide/svelte/icons/life-buoy';
 	import Plus from '@lucide/svelte/icons/plus';
 	import Button from '$components/ui/Button.svelte';
@@ -33,7 +32,7 @@
 
 	function withParams(changes: Record<string, string | null>) {
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
-		const p = new URLSearchParams(page.url.searchParams);
+		const p = new URLSearchParams(page.url.search);
 		for (const [k, v] of Object.entries(changes)) {
 			if (v === null) p.delete(k);
 			else p.set(k, v);
@@ -54,10 +53,10 @@
 		if (f instanceof File && f.size) formData.set('foto', await shrinkPhoto(f), 'foto.jpg');
 		return async ({ result, update }) => {
 			sending = false;
-			await update();
+			await update({ navigate: false });
 			if (result.type === 'success' && typeof result.data?.created === 'string') {
 				creator?.close();
-				await goto(withParams({ nuevo: null, abrir: result.data.created }), { noScroll: true });
+				await goto(withParams({ nuevo: null, abrir: result.data.created }), { reset: false });
 			}
 		};
 	};
@@ -152,7 +151,7 @@
 			<ul class="list">
 				{#each data.tickets as t (t.id)}
 					<li class:current={data.ticket?.id === t.id}>
-						<a href={withParams({ abrir: t.id, nuevo: null })} data-sveltekit-noscroll>
+						<a href={withParams({ abrir: t.id, nuevo: null })} data-sveltekit-reset="false">
 							<span class="top">
 								<b class="mono">{t.id}</b>
 								<Chip tone={TICKET_TYPE_TONE[t.type]}>{TICKET_TYPE_LABEL[t.type]}</Chip>

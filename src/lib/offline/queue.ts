@@ -117,5 +117,3 @@ export async function requestSync() {
 		/* Safari no tiene Background Sync: se reenvía al volver a la página o al recuperar la red */
 	}
 }
-
-export { shrinkPhoto } from '$lib/photo';

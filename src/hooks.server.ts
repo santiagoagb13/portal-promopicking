@@ -1,6 +1,5 @@
-import { building } from '$app/environment';
-import type { Handle, HandleServerError } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
+import { building } from '$app/env';
+import { sequence, type Handle, type HandleServerError } from '@sveltejs/kit/hooks';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { sql } from 'drizzle-orm';
 import { can } from '$lib/permissions';
@@ -132,7 +131,7 @@ const handleGuard: Handle = async ({ event, resolve }) => {
 	return resolve(event);
 };
 
-/** Cabeceras de seguridad y de caché (la CSP con nonce la pone SvelteKit; ver svelte.config.js). */
+/** Cabeceras de seguridad y de caché (la CSP con nonce la pone SvelteKit; ver vite.config.ts). */
 const handleHeaders: Handle = async ({ event, resolve }) => {
 	const response = await resolve(event);
 	const h = response.headers;
@@ -175,7 +174,10 @@ export const handle = sequence(
 	handleGuard
 );
 
-export const handleError: HandleServerError = ({ error: e, status }) => {
-	if (status !== 404) console.error(e);
-	return { message: status === 404 ? 'Página no encontrada' : 'Algo ha fallado' };
+/** Pasan todos los errores. Los de `error(...)` ya llevan su mensaje para la persona: se dejan tal cual. */
+export const handleError: HandleServerError = ({ error: e, kind }) => {
+	if (kind === 'app') return;
+	if (kind === 'framework' && e.status === 404) return { message: 'Página no encontrada' };
+	console.error(e);
+	return { message: 'Algo ha fallado' };
 };

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance, deserialize } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import Bell from '@lucide/svelte/icons/bell';
 	import CheckCheck from '@lucide/svelte/icons/check-check';
 	import Button from '$components/ui/Button.svelte';
@@ -21,7 +21,7 @@
 			headers: { 'x-sveltekit-action': 'true' }
 		});
 		deserialize(await res.text());
-		await invalidateAll();
+		await refreshAll();
 	}
 </script>
 
@@ -34,7 +34,7 @@
 				action="?/leer"
 				use:enhance={() =>
 					async ({ result, update }) => {
-						await update();
+						await update({ navigate: false });
 						if (result.type === 'success') {
 							const read = (result.data?.read as string[]) ?? [];
 							toaster.show('Todas leídas', { tone: 'green', undo: () => undo(read) });

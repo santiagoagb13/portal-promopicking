@@ -1,19 +1,18 @@
-/// <reference no-default-lib="true"/>
-/// <reference lib="esnext" />
-/// <reference lib="webworker" />
-/// <reference types="@sveltejs/kit" />
 /**
  * Service worker (9.1): precache de la carcasa (JS, CSS, fuentes, iconos) por versión.
  * Las páginas y los datos llevan sesión: van siempre a la red y nunca se guardan en caché;
  * sin red se muestra `offline.html`. La cola de escaneos sin cobertura (IndexedDB) se reenvía
  * con Background Sync donde existe; en el resto, desde la página al recuperar la red.
  */
-import { build, files, version } from '$service-worker';
+import { version } from '$app/env';
+import { assets, immutable } from '$app/manifest';
+import { self as sw } from '$app/service-worker';
 import { flush, SYNC_TAG } from '$lib/offline/queue';
 
-const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE = `carcasa-${version}`;
-const SHELL = [...build, ...files.filter((f) => !f.endsWith('.webmanifest'))];
+const SHELL: string[] = [...immutable, ...assets]
+	.map((f) => `/${f.path}`)
+	.filter((path) => !path.endsWith('.webmanifest'));
 const OFFLINE = '/offline.html';
 
 sw.addEventListener('install', (event) => {

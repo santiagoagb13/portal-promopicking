@@ -13,7 +13,7 @@
 	class="settings"
 	use:enhance={() =>
 		async ({ update }) =>
-			update({ reset: false })}
+			update({ reset: false, navigate: false })}
 >
 	<section>
 		<h2>Datos de la empresa</h2>

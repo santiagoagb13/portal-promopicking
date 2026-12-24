@@ -45,7 +45,7 @@
 			class="form"
 			use:enhance={() =>
 				async ({ update }) =>
-					update({ reset: true })}
+					update({ reset: true, navigate: false })}
 		>
 			<label class="field">
 				<span>Correo</span>

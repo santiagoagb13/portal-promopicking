@@ -1,8 +1,7 @@
 <!-- Formulario de campaña (alta y edición), dentro de un panel lateral. -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance, type SubmitFunction } from '$app/forms';
 	import Button from '$components/ui/Button.svelte';
-	import type { SubmitFunction } from '@sveltejs/kit';
 
 	type Brand = { code: string; label: string; restaurantCount: number };
 	type Props = {
@@ -35,7 +34,7 @@
 				return;
 			}
 			if (result.type === 'success' || result.type === 'redirect') onclose();
-			await update({ reset: false });
+			await update({ reset: false, navigate: false });
 		};
 </script>
 

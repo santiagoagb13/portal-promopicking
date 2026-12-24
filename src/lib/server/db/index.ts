@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { env } from '$lib/server/env';
 import { createDb, currentTx, type Db, type DbOrTx } from './client';
 
 let instance: ReturnType<typeof createDb> | undefined;

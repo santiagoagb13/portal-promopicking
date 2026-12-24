@@ -23,9 +23,9 @@
 		pending,
 		requestSync,
 		send,
-		shrinkPhoto,
 		type QueuedEvent
 	} from '$lib/offline/queue';
+	import { shrinkPhoto } from '$lib/photo';
 
 	let { data, form } = $props();
 	type Kit = (typeof data.pending)[number];

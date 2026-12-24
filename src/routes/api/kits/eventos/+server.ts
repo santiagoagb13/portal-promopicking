@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import { SCAN_STEPS, type ScanStep } from '$lib/domain/kits';
 import { z } from '$lib/schemas/z';
 import {
@@ -43,13 +42,13 @@ const event = z.discriminatedUnion('type', [
 export const POST: RequestHandler = async ({ request, locals, getClientAddress }) => {
 	const form = await request.formData();
 	const parsed = event.safeParse(JSON.parse(String(form.get('evento') ?? '{}')));
-	if (!parsed.success) return json({ error: 'Evento no válido' }, { status: 400 });
+	if (!parsed.success) return Response.json({ error: 'Evento no válido' }, { status: 400 });
 	const e = parsed.data;
 	const meta = { ip: getClientAddress(), userAgent: request.headers.get('user-agent') };
 	const at = new Date(e.at);
 	try {
 		if (e.type === 'scan')
-			return json(
+			return Response.json(
 				await registerScan(
 					locals.user!,
 					{ kitId: e.kitId, step: e.step, at, clientId: e.clientId, source: e.source ?? 'scanner' },
@@ -62,7 +61,7 @@ export const POST: RequestHandler = async ({ request, locals, getClientAddress }
 				? await storePhoto(e.kitId, new Uint8Array(await photo.arrayBuffer()))
 				: null;
 		if (e.type === 'receive')
-			return json(
+			return Response.json(
 				await receiveKit(locals.user!, e.kitId, {
 					parcelsChecked: e.parcels,
 					at,
@@ -71,7 +70,7 @@ export const POST: RequestHandler = async ({ request, locals, getClientAddress }
 					...meta
 				})
 			);
-		return json(
+		return Response.json(
 			await openIncident(locals.user!, e.kitId, {
 				kind: e.kind,
 				text: e.text,
@@ -82,7 +81,7 @@ export const POST: RequestHandler = async ({ request, locals, getClientAddress }
 			})
 		);
 	} catch (err) {
-		if (err instanceof KitError) return json({ error: err.message }, { status: 422 });
+		if (err instanceof KitError) return Response.json({ error: err.message }, { status: 422 });
 		throw err;
 	}
 };

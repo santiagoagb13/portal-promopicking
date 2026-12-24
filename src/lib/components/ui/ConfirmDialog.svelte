@@ -8,8 +8,7 @@
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { enhance } from '$app/forms';
-	import type { ActionResult, SubmitFunction } from '@sveltejs/kit';
+	import { enhance, type ActionResult, type SubmitFunction } from '$app/forms';
 	import Button from './Button.svelte';
 
 	type Props = {
@@ -71,7 +70,7 @@
 			busy = false;
 			if (result.type === 'success' || result.type === 'redirect') close();
 			onresult?.(result);
-			await update({ reset: false });
+			await update({ reset: false, navigate: false });
 		};
 	};
 </script>

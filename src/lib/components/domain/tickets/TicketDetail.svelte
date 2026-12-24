@@ -4,8 +4,7 @@
 	Todo son formularios: funciona sin JavaScript; con él, la foto se reduce antes de enviarla.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import type { SubmitFunction } from '@sveltejs/kit';
+	import { enhance, type SubmitFunction } from '$app/forms';
 	import Check from '@lucide/svelte/icons/check';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import Button from '$components/ui/Button.svelte';
@@ -73,13 +72,13 @@
 		if (f instanceof File && f.size) formData.set('foto', await shrinkPhoto(f), 'foto.jpg');
 		return async ({ update }) => {
 			busy = false;
-			await update();
+			await update({ navigate: false });
 		};
 	};
 	const plain: SubmitFunction =
 		() =>
 		async ({ update }) =>
-			update({ reset: false });
+			update({ reset: false, navigate: false });
 </script>
 
 <div class="head">

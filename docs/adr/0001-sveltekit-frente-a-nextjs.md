@@ -22,5 +22,5 @@ SvelteKit 2 con Svelte 5 (runas) y TypeScript estricto.
 
 ## Consecuencias
 
-- Al implementar (octubre de 2026) ya existe SvelteKit 3. El plan fija SvelteKit 2 y se usa la última 2.x (2.70); pasar a la 3 es una decisión aparte cuando el ecosistema (adaptadores, Better Auth) la soporte sin fricción.
+- Al implementar (octubre de 2026) ya existe SvelteKit 3. El plan fija SvelteKit 2 y se usa la última 2.x (2.70); pasar a la 3 es una decisión aparte cuando el ecosistema (adaptadores, Better Auth) la soporte sin fricción. **Hecho el 24/12/2026: ver [ADR 0014](0014-sveltekit-3.md).**
 - `vite preview` sirve la compilación de producción con cualquier adaptador; las pruebas E2E la usan.
